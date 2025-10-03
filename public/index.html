@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Million Dollar Drawing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Welcome Modal -->
+  <div id="welcome-modal" class="modal-overlay">
+    <div class="modal-card welcome-modal">
+      <div class="modal-header">
+        <h1 class="modal-title">✨ Welcome to Million Dollar Drawing</h1>
+        <p class="modal-subtitle">Sketch wild ideas, flip them for fortune</p>
+      </div>
+      
+      <div class="modal-body">
+        <div class="avatar-selection">
+          <h3>Choose Your Vibe</h3>
+          <div class="avatar-grid" id="avatar-grid">
+            <button class="avatar-option active" data-avatar="🎨" aria-label="Artist">🎨</button>
+            <button class="avatar-option" data-avatar="🚀" aria-label="Rocket">🚀</button>
+            <button class="avatar-option" data-avatar="⚡" aria-label="Lightning">⚡</button>
+            <button class="avatar-option" data-avatar="🔥" aria-label="Fire">🔥</button>
+            <button class="avatar-option" data-avatar="💎" aria-label="Diamond">💎</button>
+            <button class="avatar-option" data-avatar="🌟" aria-label="Star">🌟</button>
+            <button class="avatar-option" data-avatar="👾" aria-label="Alien">👾</button>
+            <button class="avatar-option" data-avatar="🦄" aria-label="Unicorn">🦄</button>
+            <button class="avatar-option" data-avatar="🎭" aria-label="Theater">🎭</button>
+            <button class="avatar-option" data-avatar="🌈" aria-label="Rainbow">🌈</button>
+            <button class="avatar-option" data-avatar="🎪" aria-label="Circus">🎪</button>
+            <button class="avatar-option" data-avatar="🎯" aria-label="Target">🎯</button>
+          </div>
+        </div>
+
+        <div class="theme-selection">
+          <h3>Pick Your Palette</h3>
+          <div class="theme-grid" id="theme-grid">
+            <button class="theme-option active" data-theme="neon" style="background: linear-gradient(135deg, #ff006e, #8338ec)">Neon</button>
+            <button class="theme-option" data-theme="gold" style="background: linear-gradient(135deg, #ffd60a, #ff9e00)">Gold</button>
+            <button class="theme-option" data-theme="ocean" style="background: linear-gradient(135deg, #0077b6, #00b4d8)">Ocean</button>
+            <button class="theme-option" data-theme="forest" style="background: linear-gradient(135deg, #52b788, #2d6a4f)">Forest</button>
+            <button class="theme-option" data-theme="sunset" style="background: linear-gradient(135deg, #f72585, #ff9e00)">Sunset</button>
+            <button class="theme-option" data-theme="cyber" style="background: linear-gradient(135deg, #00f5ff, #a200ff)">Cyber</button>
+          </div>
+        </div>
+
+        <div class="name-input-section">
+          <label for="welcome-name-input">What should we call you?</label>
+          <input type="text" id="welcome-name-input" maxlength="24" placeholder="Enter your artist name..." autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="start-creating-btn" class="btn-primary btn-large">
+          <span>Start Creating</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app">
+    <header>
+      <div class="title-block">
+        <h1>Million Dollar Drawing</h1>
+        <p class="tagline">Sketch wild ideas, flip them for fortune.</p>
+      </div>
+      <div class="player-info">
+        <span id="player-avatar" class="player-avatar">🎨</span>
+        <span id="player-name"></span>
+        <span id="player-balance"></span>
+      </div>
+    </header>
+
+    <nav id="view-tabs" class="view-tabs" role="tablist" aria-label="Main views">
+      <button data-view="create" class="active" role="tab" aria-selected="true">Create Studio</button>
+      <button data-view="market" role="tab" aria-selected="false">Arcade Market</button>
+    </nav>
+
+    <section id="create-view" class="view-panel active create-panel" data-view-panel="create">
+      <div class="create-grid">
+        <div class="canvas-column">
+          <div class="canvas-wrap">
+            <canvas id="draw-canvas" width="400" height="400"></canvas>
+          </div>
+
+          <div class="tools-panel">
+            <div class="tool-group">
+              <h3>Toolbox</h3>
+              <div class="tool-row">
+                <button id="brush-tool" class="tool-toggle active" aria-pressed="true">Brush</button>
+                <button id="eraser-toggle" class="tool-toggle" aria-pressed="false">Eraser</button>
+                <button id="rainbow-toggle" class="tool-toggle" aria-pressed="false">Rainbow</button>
+              </div>
+              <div class="tool-row">
+                <button id="fill-tool" class="tool-toggle" aria-pressed="false">Fill</button>
+                <button id="line-tool" class="tool-toggle" aria-pressed="false">Line</button>
+                <button id="circle-tool" class="tool-toggle" aria-pressed="false">Circle</button>
+                <button id="rectangle-tool" class="tool-toggle" aria-pressed="false">Rectangle</button>
+              </div>
+            </div>
+
+            <div class="tool-group">
+              <h3>Color &amp; Size</h3>
+              <div class="tool-row slider-row">
+                <label for="brush-size">Brush Size</label>
+                <input type="range" id="brush-size" min="2" max="32" value="8" />
+                <span id="brush-size-readout">8px</span>
+              </div>
+              <div class="palette" id="color-palette">
+                <button data-color="#000000" style="background:#000000" aria-label="black"></button>
+                <button data-color="#ff4d6d" style="background:#ff4d6d" aria-label="rose"></button>
+                <button data-color="#ff922b" style="background:#ff922b" aria-label="tangerine"></button>
+                <button data-color="#ffe45e" style="background:#ffe45e" aria-label="sunbeam"></button>
+                <button data-color="#4dd0e1" style="background:#4dd0e1" aria-label="aqua"></button>
+                <button data-color="#2ecc71" style="background:#2ecc71" aria-label="emerald"></button>
+                <button data-color="#4c6ef5" style="background:#4c6ef5" aria-label="azure"></button>
+                <button data-color="#a29bfe" style="background:#a29bfe" aria-label="lavender"></button>
+                <button data-color="#ffffff" style="background:#ffffff;border:1px solid #333" aria-label="white"></button>
+              </div>
+              <label class="custom-color">Custom
+                <input type="color" id="custom-color" value="#000000" />
+              </label>
+            </div>
+
+            <div class="tool-group">
+              <h3>Canvas Powers</h3>
+              <div class="tool-row">
+                <button id="undo-button" class="utility-button" disabled>Undo</button>
+                <button id="redo-button" class="utility-button" disabled>Redo</button>
+                <button id="clear-canvas" class="utility-button">Fresh Canvas</button>
+              </div>
+              <div class="tool-row">
+                <label class="color-picker">Background
+                  <input type="color" id="background-color" value="#ffffff" />
+                </label>
+                <button id="fill-background" class="utility-button">Paint Background</button>
+                <button id="download-drawing" class="utility-button">Download PNG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="create-sidebar">
+          <div class="mint-card">
+            <h2>Mint Lab</h2>
+            <p class="mint-hint">Name your masterpiece, set the dream price, and release it to our art bots.</p>
+            <label for="drawing-title">Title</label>
+            <input type="text" id="drawing-title" maxlength="50" placeholder="Name your masterpiece" />
+
+            <label for="drawing-price">Price ($)</label>
+            <input type="number" id="drawing-price" min="1" max="1000" step="1" value="25" />
+
+            <button id="mint-button">Mint Drawing</button>
+            <div id="mint-status" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="stats-card" id="stats-card">
+            <h3>Your Art Stats</h3>
+            <ul class="stats-list">
+              <li><span class="stat-label">Pieces Minted</span><span class="stat-value" id="stat-minted">0</span></li>
+              <li><span class="stat-label">Collection Owned</span><span class="stat-value" id="stat-owned">0</span></li>
+              <li><span class="stat-label">Bots Holding Your Work</span><span class="stat-value" id="stat-bots">0</span></li>
+              <li><span class="stat-label">Portfolio Power</span><span class="stat-value" id="stat-portfolio">$0.00</span></li>
+              <li><span class="stat-label">Legendary Sale</span><span class="stat-value" id="stat-legendary">Awaiting glory</span></li>
+            </ul>
+          </div>
+
+          <div class="achievement-card" id="achievement-panel-create">
+            <h3>Achievements</h3>
+            <ul id="achievements-list-create" class="achievements-list"></ul>
+          </div>
+
+          <div class="prompt-card">
+            <h3>Inspiration Deck</h3>
+            <p id="prompt-text">Ready for your next idea?</p>
+            <button id="prompt-button">Deal New Prompt</button>
+          </div>
+
+          <div class="market-callout">
+            <h3>Gameplay Tips</h3>
+            <ul>
+              <li>Art bots pounce on affordable listings and relist with markup.</li>
+              <li>Undo, redo, and rainbow ink help you craft statement pieces.</li>
+              <li>Flip bot-owned art for profit or flood the market with originals.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="market-view" class="view-panel market" data-view-panel="market">
+      <div class="market-header">
+        <h2>Arcade Market</h2>
+      <nav class="tab-bar" id="market-tabs" role="tablist" aria-label="Marketplace filters">
+        <button data-filter="all" class="active" role="tab" aria-selected="true">All Art</button>
+        <button data-filter="owned" role="tab" aria-selected="false">My Collection</button>
+        <button data-filter="trending" role="tab" aria-selected="false">Trending</button>
+        <button data-filter="recent" role="tab" aria-selected="false">Fresh</button>
+      </nav>
+      </div>
+      <div class="market-layout">
+        <div class="market-main">
+          <div id="drawings-grid" class="drawings-grid"></div>
+          <p id="empty-state" class="empty-state hidden"></p>
+        </div>
+        <aside class="market-sidebar">
+          <div class="feed-card">
+            <h3>Live Feed</h3>
+            <ul id="activity-feed" class="activity-feed"></ul>
+          </div>
+          <div class="leaderboard-card">
+            <h3>Top Collectors</h3>
+            <ol id="leaderboard-list" class="leaderboard-list"></ol>
+          </div>
+          <div class="achievement-card" id="achievement-panel-market">
+            <h3>Your Achievements</h3>
+            <ul id="achievements-list-market" class="achievements-list"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- Particle Effects Container -->
+  <div id="particles-container"></div>
+  
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
